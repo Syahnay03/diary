@@ -1,0 +1,255 @@
+/* ==========================================
+   OUR PRIVATE PAGES - STYLESHEET (BAHASA INDONESIA)
+   ========================================== */
+
+:root {
+    --bg-ivory: #FDFBF7;
+    --bg-paper: #F8F5EE;
+    --bg-paper-subtle: #F2EFE9;
+    --warm-dark: #3A3531;
+    --warm-brown: #6B5B52;
+    --accent-warm: #D4A373;
+    --accent-soft: #FAEDCD;
+    --border-color: #E6DFD5;
+}
+
+[data-bs-theme="dark"] {
+    --bg-ivory: #1E1A17;
+    --bg-paper: #26221F;
+    --bg-paper-subtle: #2E2925;
+    --warm-dark: #F5EBE6;
+    --warm-brown: #D5BDAF;
+    --accent-warm: #C68B59;
+    --accent-soft: #38302A;
+    --border-color: #443C36;
+}
+
+body {
+    background-color: var(--bg-ivory);
+    color: var(--warm-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-serif {
+    font-family: 'Lora', serif;
+}
+
+.font-handwriting {
+    font-family: 'Caveat', cursive;
+}
+
+/* Efek Cahaya Kursor */
+.cursor-glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 163, 115, 0.12) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+    z-index: 9999;
+}
+
+/* Dekorasi Melayang */
+.floating-decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.decor-item {
+    position: absolute;
+    color: var(--accent-warm);
+    opacity: 0.25;
+    font-size: 1.5rem;
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(8deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Navbar Kaca */
+.glass-nav {
+    background-color: var(--bg-ivory);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s ease;
+}
+
+/* Tekstur Kertas & Kartu */
+.paper-texture {
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-color);
+    background-image: radial-gradient(var(--border-color) 0.5px, transparent 0.5px);
+    background-size: 16px 16px;
+}
+
+.bg-paper {
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-color);
+}
+
+.bg-paper-subtle {
+    background-color: var(--bg-paper-subtle);
+}
+
+.bg-soft-warm {
+    background-color: var(--accent-soft);
+    color: var(--warm-dark);
+}
+
+.btn-warm {
+    background-color: var(--accent-soft);
+    color: var(--warm-dark);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.btn-warm:hover {
+    background-color: var(--accent-warm);
+    color: #fff;
+}
+
+.btn-warm-primary {
+    background-color: var(--warm-brown);
+    color: #fff;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-warm-primary:hover {
+    background-color: var(--warm-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-outline-warm {
+    border: 1px solid var(--warm-brown);
+    color: var(--warm-brown);
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-warm:hover {
+    background-color: var(--warm-brown);
+    color: #fff;
+}
+
+/* Kartu Buku Harian */
+.diary-book-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.diary-book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.08)!important;
+}
+
+.bookmark-ribbon {
+    position: absolute;
+    top: 0;
+    right: 30px;
+    width: 24px;
+    height: 40px;
+    background-color: #C1666B;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.silvi-ribbon {
+    background-color: #84A98C;
+}
+
+/* Tampilan Buku Catatan */
+.diary-physical-book {
+    min-height: 520px;
+    border-left: 6px solid var(--warm-brown);
+}
+
+.book-spine-effect {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 15px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.05), transparent);
+    border-top-left-radius: 1rem;
+    border-bottom-left-radius: 1rem;
+}
+
+.notebook-lines-bg {
+    background-image: linear-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 100% 28px;
+    line-height: 28px;
+}
+
+.entry-list-item {
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.entry-list-item:hover, .entry-list-item.active {
+    background-color: var(--accent-soft);
+    border-left-color: var(--warm-brown);
+}
+
+/* Kartu Fitur Hub */
+.feature-hub-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-hub-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.05)!important;
+}
+
+/* Linimasa */
+.timeline-container {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 2px dashed var(--warm-brown);
+    margin: 1.5rem 0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -2.35rem;
+    top: 0.25rem;
+    width: 12px;
+    height: 12px;
+    background-color: var(--warm-brown);
+    border-radius: 50%;
+    border: 2px solid var(--bg-paper);
+}
+
+/* Transisi */
+.page-section {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utilitas */
+.cursor-pointer { cursor: pointer; }
+

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Private Pages - Buku Harian Digital Dua Sisi</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Efek Cahaya Kursor (Desktop) -->
+    <div class="cursor-glow d-none d-lg-block"></div>
+
+    <!-- Dekorasi Latar Belakang Melayang -->
+    <div class="floating-decorations" aria-hidden="true">
+        <span class="decor-item" style="top: 10%; left: 5%; animation-delay: 0s;"><i class="bi bi-heart"></i></span>
+        <span class="decor-item" style="top: 25%; right: 8%; animation-delay: 1.5s;"><i class="bi bi-flower1"></i></span>
+        <span class="decor-item" style="bottom: 15%; left: 10%; animation-delay: 3s;"><i class="bi bi-journal-text"></i></span>
+        <span class="decor-item" style="bottom: 20%; right: 12%; animation-delay: 2s;"><i class="bi bi-stars"></i></span>
+    </div>
+
+    <!-- Wadah Notifikasi Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="liveToast" class="toast align-items-center text-bg-dark border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    Pikiranmu tersimpan dengan aman 🔒
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR / BILAH ATAS -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav py-3">
+        <div class="container">
+            <a class="navbar-brand font-handwriting fs-3 fw-bold text-warm-dark d-flex align-items-center gap-2" href="#" onclick="showSection('landing')">
+                <i class="bi bi-journal-bookmark-fill text-primary-warm"></i> Our Private Pages
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <button id="themeToggleBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3" aria-label="Ubah Mode Gelap">
+                    <i class="bi bi-moon-stars"></i> <span class="d-none d-sm-inline">Mode</span>
+                </button>
+                <div class="dropdown" id="userSwitcherContainer">
+                    <button class="btn btn-sm btn-warm dropdown-toggle rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i> <span id="currentActiveUserLabel">Aji</span> <small class="text-muted">(Prootipe)</small>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                        <li><h6 class="dropdown-header">Ganti Pengguna</h6></li>
+                        <li><a class="dropdown-item" href="#" onclick="switchUser('aji')">📖 Buku Harian Aji</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="switchUser('silvi')">📖 Buku Harian Silvi</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WADAH KONTEN UTAMA -->
+    <main class="main-container">
+
+        <!-- 1. HALAMAN UTAMA (LANDING PAGE) -->
+        <section id="landing-section" class="page-section active-section">
+            <div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center text-center py-5">
+                <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg paper-texture max-w-700 mx-auto animate-fade-in-up">
+                    <div class="badge bg-soft-warm text-warm-dark rounded-pill px-3 py-2 mb-3">
+                        <i class="bi bi-shield-lock"></i> Buku Harian Pribadi Dua Sisi
+                    </div>
+                    <h1 class="display-4 font-serif fw-bold text-warm-dark mb-3">OUR PRIVATE PAGES</h1>
+                    <p class="lead font-serif fst-italic text-muted mb-4">
+                        “Dua pikiran. Dua hati. Dua buku harian. Satu tempat aman untuk jujur.”
+                    </p>
+                    <div class="typing-container mb-4 text-secondary font-handwriting fs-4">
+                        <span id="typingEffectText"></span><span class="cursor-blink">|</span>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                        <button class="btn btn-warm-primary btn-lg rounded-pill px-4 shadow-sm" onclick="enterApp()">
+                            Masuk ke Buku Harian <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                    <p class="small text-muted mt-4">
+                        *Catatan: Prototipe ini menggunakan penyimpanan lokal peramban (localStorage).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DASBOR UTAMA -->
+        <section id="dashboard-section" class="page-section d-none">
+            <div class="container py-5 mt-5">
+                <div class="text-center mb-5 animate-on-scroll">
+                    <h2 class="font-serif fw-bold display-6 text-warm-dark" id="welcomeDashboardTitle">Selamat malam, Aji.</h2>
+                    <p class="text-muted fst-italic font-serif fs-5">“Bagaimana perasaanmu hari ini?”</p>
+                    
+                    <!-- Pemilih Suasana Hati (Mood) Cepat -->
+                    <div class="mood-selector-bar d-flex justify-content-center flex-wrap gap-2 my-4">
+                        <button class="btn btn-mood rounded-pill px-3 py-2" onclick="quickCheckIn('😊 Aku baik')">😊 Aku baik</button>
+                        <button class="btn btn-mood rounded-pill px-3 py-2" onclick="quickCheckIn('😌 Aku lumayan')">😌 Aku lumayan</button>
+                        <button class="btn btn-mood rounded-pill px-3 py-2" onclick="quickCheckIn('🥹 Butuh seseorang')">🥹 Butuh seseorang</button>
+                        <button class="btn btn-mood rounded-pill px-3 py-2" onclick="quickCheckIn('🤯 Pikiran penuh')">🤯 Pikiran penuh</button>
+                        <button class="btn btn-mood rounded-pill px-3 py-2" onclick="quickCheckIn('❤️ Merasa disayangi')">❤️ Merasa disayangi</button>
+                    </div>
+                </div>
+
+                <!-- Buku Harian Pemilihan -->
+                <div class="row g-4 justify-content-center mb-5">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="diary-book-card p-4 rounded-4 shadow-sm paper-texture h-100 d-flex flex-column justify-content-between text-center position-relative">
+                            <div class="bookmark-ribbon"></div>
+                            <div>
+                                <span class="display-5 mb-3 d-block">📖</span>
+                                <h3 class="font-serif fw-bold text-warm-dark">Buku Harian Aji</h3>
+                                <p class="text-muted font-serif fst-italic">“Pikiranku, perasaanku, cerita kecilku.”</p>
+                                <div class="badge bg-light text-dark border mb-3" id="ajiPageCount">0 halaman</div>
+                            </div>
+                            <button class="btn btn-outline-warm rounded-pill mt-3" onclick="openDiaryOwner('aji')">
+                                Buka Buku Aji <i class="bi bi-book ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-5">
+                        <div class="diary-book-card p-4 rounded-4 shadow-sm paper-texture h-100 d-flex flex-column justify-content-between text-center position-relative">
+                            <div class="bookmark-ribbon silvi-ribbon"></div>
+                            <div>
+                                <span class="display-5 mb-3 d-block">📖</span>
+                                <h3 class="font-serif fw-bold text-warm-dark">Buku Harian Silvi</h3>
+                                <p class="text-muted font-serif fst-italic">“Pikirannya, perasaannya, cerita kecilnya.”</p>
+                                <div class="badge bg-light text-dark border mb-3" id="silviPageCount">0 halaman</div>
+                            </div>
+                            <button class="btn btn-outline-warm rounded-pill mt-3" onclick="openDiaryOwner('silvi')">
+                                Buka Buku Silvi <i class="bi bi-book ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu / Kotak Fitur Khusus -->
+                <div class="row g-4 mb-4">
+    <!-- Kartu 1: Halaman Bersama -->
+    <div class="col-md-3 col-sm-6" onclick="showSection('shared-section')" style="cursor: pointer;">
+        <div class="card p-3 rounded-4 shadow-sm text-center h-100">
+            <div class="mb-2 fs-3">❤️</div>
+            <h6 class="fw-bold mb-1">Halaman Bersama</h6>
+            <span class="badge bg-soft-warm text-dark" id="sharedCountBadge">0 halaman</span>
+        </div>
+    </div>
+
+    <!-- Kartu 2: Surat Belum Terkirim -->
+    <div class="col-md-3 col-sm-6" onclick="showSection('unsent-section')" style="cursor: pointer;">
+        <div class="card p-3 rounded-4 shadow-sm text-center h-100">
+            <div class="mb-2 fs-3">✉️</div>
+            <h6 class="fw-bold mb-1">Surat Belum Terkirim</h6>
+            <span class="badge bg-soft-warm text-dark" id="unsentCountBadge">0 surat</span>
+        </div>
+    </div>
+
+    <!-- Kartu 3: Favorit -->
+    <div class="col-md-3 col-sm-6" onclick="showSection('favorites-section')" style="cursor: pointer;">
+        <div class="card p-3 rounded-4 shadow-sm text-center h-100">
+            <div class="mb-2 fs-3">⭐</div>
+            <h6 class="fw-bold mb-1">Favorit</h6>
+            <span class="badge bg-soft-warm text-dark" id="favCountBadge">0 halaman</span>
+        </div>
+    </div>
+
+    <!-- Kartu 4: Ruang Khusus -->
+    <div class="col-md-3 col-sm-6" onclick="showSection('tools-hub-section')" style="cursor: pointer;">
+        <div class="card p-3 rounded-4 shadow-sm text-center h-100">
+            <div class="mb-2 fs-3">✅</div>
+            <h6 class="fw-bold mb-1">Ruang Khusus</h6>
+            <span class="badge bg-soft-warm text-dark">Jelajahi</span>
+        </div>
+    </div>
+</div>
+
+                <div class="text-center">
+                    <p class="text-muted fst-italic font-serif">“Beberapa halaman bersifat pribadi. Beberapa halaman ditakdirkan untuk dibagikan.”</p>
+                    <button class="btn btn-warm-primary rounded-pill px-4 py-2 mt-2 shadow-sm" onclick="openWriteModal()">
+                        <i class="bi bi-pencil-fill me-2"></i> + Tulis Sesuatu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TAMPILAN BACA BUKU HARIAN -->
+        <section id="diary-reader-section" class="page-section d-none">
+            <div class="container py-5 mt-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="showSection('dashboard')">
+                        <i class="bi bi-arrow-left me-1"></i> Kembali ke Dasbor
+                    </button>
+                    <h3 class="font-serif fw-bold text-warm-dark m-0" id="readerTitleOwner">Buku Harian Aji</h3>
+                    <button class="btn btn-sm btn-warm rounded-pill" onclick="openWriteModal()">
+                        <i class="bi bi-plus-lg"></i> Tulis
+                    </button>
+                </div>
+
+                <!-- Pencarian & Filter -->
+                <div class="row g-2 mb-4">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="text" id="diarySearchInput" class="form-control border-start-0 bg-transparent" placeholder="Cari halaman berdasarkan judul, isi, tag..." oninput="filterDiaryEntries()">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="tagFilterSelect" class="form-select bg-transparent" onchange="filterDiaryEntries()">
+                            <option value="">Semua Tag</option>
+                            <option value="#hariIni">#hariIni</option>
+                            <option value="#pikiran">#pikiran</option>
+                            <option value="#perasaan">#perasaan</option>
+                            <option value="#hubungan">#hubungan</option>
+                            <option value="#masaDepan">#masaDepan</option>
+                            <option value="#senang">#senang</option>
+                            <option value="#sedih">#sedih</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Antarmuka Buku Fisik -->
+                <div class="diary-physical-book shadow-lg rounded-4 paper-texture p-4 p-md-5 mb-4 position-relative">
+                    <div class="book-spine-effect"></div>
+                    <div class="row min-h-450 align-items-stretch">
+                        <!-- Halaman Kiri -->
+                        <div class="col-md-6 border-end-md pe-md-4 d-flex flex-column justify-content-between notebook-page-left">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-soft-warm text-dark font-handwriting fs-6" id="displayPageNum">Halaman 01 dari 01</span>
+                                    <span class="text-muted small" id="displayPageDate">2026-08-16</span>
+                                </div>
+                                <div class="mb-3">
+                                    <span id="displayPageMoodBadge" class="badge bg-light text-dark border mb-2">🤍 Tenang</span>
+                                    <h4 class="font-serif fw-bold text-warm-dark" id="displayPageTitle">Judul di sini...</h4>
+                                </div>
+                                <div class="notebook-lines-bg py-2">
+                                    <p class="font-serif text-secondary fst-italic" id="displayPageContent">
+                                        Pilih entri atau tulis sesuatu yang baru untuk mengisi halaman ini...
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-top mt-3 d-flex justify-content-between align-items-center">
+                                <span class="small text-muted" id="displayPageVisibility">🔒 Hanya kamu yang dapat membaca halaman ini.</span>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-danger" id="btnToggleFav" onclick="toggleCurrentFavorite()"><i class="bi bi-star"></i></button>
+                                    <button class="btn btn-sm btn-outline-secondary" id="btnTogglePin" onclick="toggleCurrentPin()"><i class="bi bi-pin"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Halaman Kanan / Daftar Indeks -->
+                        <div class="col-md-6 ps-md-4 mt-4 mt-md-0 d-flex flex-column justify-content-between notebook-page-right">
+                            <div>
+                                <h5 class="font-serif fw-bold text-warm-dark mb-3"><i class="bi bi-journal-richtext"></i> Indeks Halaman</h5>
+                                <div class="entry-list-container overflow-auto pe-2" style="max-height: 340px;" id="entryListContainer">
+                                    <!-- Daftar entri dinamis dimasukkan via JS -->
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-3">
+                                <button class="btn btn-sm btn-outline-warm rounded-pill" onclick="changePage(-1)"><i class="bi bi-arrow-left"></i> Sebelumnya</button>
+                                <span class="font-handwriting fs-5 text-muted">Kadang lebih mudah menulis yang tak terucap.</span>
+                                <button class="btn btn-sm btn-outline-warm rounded-pill" onclick="changePage(1)">Berikutnya <i class="bi bi-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN BERSAMA (SHARED PAGES) -->
+        <section id="shared-section" class="page-section d-none">
+            <div class="container py-5 mt-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="showSection('dashboard')">
+                        <i class="bi bi-arrow-left me-1"></i> Dasbor
+                    </button>
+                    <h3 class="font-serif fw-bold text-warm-dark m-0">Halaman yang Kami Bagikan</h3>
+                    <div></div>
+                </div>
+                <p class="text-muted font-serif text-center mb-4 fst-italic">“Saat kita siap membuka diri satu sama lain.”</p>
+                
+                <div class="row g-4" id="sharedPagesContainer">
+                    <!-- Surat bersama dinamis -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SURAT BELUM TERKIRIM (UNSENT LETTERS) -->
+        <section id="unsent-section" class="page-section d-none">
+            <div class="container py-5 mt-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="showSection('dashboard')">
+                        <i class="bi bi-arrow-left me-1"></i> Dasbor
+                    </button>
+                    <h3 class="font-serif fw-bold text-warm-dark m-0">Surat yang Belum Ku Kirim</h3>
+                    <button class="btn btn-sm btn-warm rounded-pill" onclick="openLetterModal()">+ Tulis Surat</button>
+                </div>
+                <p class="text-muted font-serif text-center mb-4 fst-italic">“Beberapa hal tidak harus dikirim untuk menjadi nyata.”</p>
+                
+                <div class="row g-4" id="unsentLettersContainer">
+                    <!-- Surat belum terkirim dinamis -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. HALAMAN FAVORIT -->
+        <section id="favorites-section" class="page-section d-none">
+            <div class="container py-5 mt-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="showSection('dashboard')">
+                        <i class="bi bi-arrow-left me-1"></i> Dasbor
+                    </button>
+                    <h3 class="font-serif fw-bold text-warm-dark m-0">Halaman Favoritku</h3>
+                    <div></div>
+                </div>
+                <div class="row g-4" id="favoritesContainer">
+                    <!-- Favorit dinamis -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. RUANG KHUSUS & ALAT BANTU -->
+        <section id="tools-hub-section" class="page-section d-none">
+            <div class="container py-5 mt-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="showSection('dashboard')">
+                        <i class="bi bi-arrow-left me-1"></i> Dasbor
+                    </button>
+                    <h3 class="font-serif fw-bold text-warm-dark m-0">Ruang Khusus</h3>
+                    <div></div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Pertanyaan Hari Ini (QOTD) -->
+                    <div class="col-md-6">
+                        <div class="card p-4 rounded-4 shadow-sm paper-texture h-100">
+                            <h4 class="font-serif fw-bold text-warm-dark mb-2">💬 Pertanyaan Hari Ini</h4>
+                            <p class="text-muted font-serif fst-italic" id="qotdPromptText">“Apa yang membuatmu tersenyum hari ini?”</p>
+                            <textarea id="qotdAnswerInput" class="form-control bg-transparent mb-3" rows="3" placeholder="Tulis jawaban pribadimu..."></textarea>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <button class="btn btn-sm btn-warm rounded-pill" onclick="saveQotdAnswer()">Simpan Jawaban</button>
+                                <button class="btn btn-sm btn-outline-warm rounded-pill" onclick="revealQotdAnswers()">Buka & Bandingkan</button>
+                            </div>
+                            <div id="qotdRevealResult" class="mt-3 small p-2 bg-light rounded d-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Halaman Memori / Catatan Tempel (Sticky Notes) -->
+                    <div class="col-md-6">
+                        <div class="card p-4 rounded-4 shadow-sm paper-texture h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h4 class="font-serif fw-bold text-warm-dark m-0">📌 Hal Kecil yang Ku Ingat</h4>
+                                <button class="btn btn-sm btn-outline-warm rounded-pill" onclick="addMemorySticky()">+ Catatan</button>
+                            </div>
+                            <p class="text-muted font-serif fst-italic small">Hal-hal kecil yang ingin diingat tentang satu sama lain.</p>
+                            <div class="sticky-notes-grid overflow-auto p-1" style="max-height: 220px;" id="stickyNotesContainer">
+                                <!-- Catatan tempel dinamis -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pikiran Tak Terucap & Hal yang Ingin Ku Sampaikan -->
+                    <div class="col-md-6">
+                        <div class="card p-4 rounded-4 shadow-sm paper-texture h-100">
+                            <h4 class="font-serif fw-bold text-warm-dark mb-2">🔒 Hal yang Belum Ku Ucapkan</h4>
+                            <p class="text-muted small" id="unseenThoughtsCounter">0 pikiran disimpan di sini.</p>
+                            <p class="font-serif fst-italic text-secondary">“Beberapa hal tidak perlu langsung diucapkan.”</p>
+                            <hr>
+                            <h5 class="font-serif fw-bold text-warm-dark fs-6">Hal yang Ingin Kamu Ketahui</h5>
+                            <ul class="small text-muted ps-3 mb-0">
+                                <li>Aku tidak selalu tahu cara menjelaskan perasaanku.</li>
+                                <li>Aku terkadang butuh waktu sebelum bisa berbicara.</li>
+                                <li>Aku lebih menghargai hal kecil daripada yang kamu kira.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pemahaman Bersama -->
+                    <div class="col-md-6">
+                        <div class="card p-4 rounded-4 shadow-sm paper-texture h-100">
+                            <h4 class="font-serif fw-bold text-warm-dark mb-2">🌿 Saling Memahami</h4>
+                            <p class="text-muted small fst-italic">Bukan aplikasi pencari kecocokan skor, melainkan refleksi.</p>
+                            <div class="mb-3">
+                                <h6 class="font-serif text-warm-dark fw-bold">Hal yang Kita Pahami dengan Serupa</h6>
+                                <p class="small text-secondary mb-1">Berdasarkan refleksi bersama tentang kesabaran, perhatian, dan momen tenang.</p>
+                            </div>
+                            <div>
+                                <h6 class="font-serif text-warm-dark fw-bold">Hal yang Kita Lihat secara Berbeda</h6>
+                                <p class="small text-secondary mb-0">Menemukan sudut pandang unik masing-masing lewat halaman bersama.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Linimasa (Timeline) -->
+                <div class="card p-4 rounded-4 shadow-sm paper-texture mt-4">
+                    <h4 class="font-serif fw-bold text-warm-dark mb-3 text-center">⏳ Linimasa Kita</h4>
+                    <div class="timeline-container px-3">
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <h6 class="fw-bold font-serif m-0">Percakapan Pertama</h6>
+                            <p class="small text-muted m-0">Tempat segalanya yang hangat bermula.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <h6 class="fw-bold font-serif m-0">Mulai Nyaman</h6>
+                            <p class="small text-muted m-0">Membagikan pikiran kecil sehari-hari.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <h6 class="fw-bold font-serif m-0">Halaman Bersama Pertama</h6>
+                            <p class="small text-muted m-0">Mulai membuka pintu kejujuran.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <h6 class="fw-bold font-serif m-0">Hari Ini</h6>
+                            <p class="small text-muted m-0">Menulis lembar-lembar pribadi kita bersama.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <p class="font-serif fst-italic text-muted">“Kapan pun kata-kata terasa sulit, kamu selalu bisa menulis.”</p>
+                    <button class="btn btn-outline-warm rounded-pill px-4" onclick="showSection('dashboard')">Kembali ke Dasbor</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 border-top mt-5 bg-paper-subtle">
+        <div class="container">
+            <h5 class="font-handwriting fw-bold text-warm-dark fs-4">Our Private Pages</h5>
+            <p class="font-serif text-muted small m-0">Dua orang. Dua buku harian. Tempat aman untuk jujur.</p>
+            <p class="small text-muted mt-2">&copy; 2026 Our Private Pages. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL TULIS ENTRI DIARY -->
+    <div class="modal fade" id="writeEntryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content paper-texture border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-serif fw-bold text-warm-dark"><i class="bi bi-journal-plus"></i> Tulis di Buku Harianmu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="diaryEntryForm" onsubmit="saveDiaryEntry(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Tanggal</label>
+                                <input type="date" id="entryDate" class="form-control bg-transparent" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Suasana Hati (Mood)</label>
+                                <select id="entryMood" class="form-select bg-transparent">
+                                    <option value="🤍 Tenang">🤍 Tenang</option>
+                                    <option value="🥹 Sedih">🥹 Sedih</option>
+                                    <option value="😔 Kesepian">😔 Kesepian</option>
+                                    <option value="😤 Marah">😤 Marah</option>
+                                    <option value="😌 Lega">😌 Lega</option>
+                                    <option value="😂 Bahagia">😂 Bahagia</option>
+                                    <option value="❤️ Dicintai">❤️ Dicintai</option>
+                                    <option value="🤔 Bingung">🤔 Bingung</option>
+                                    <option value="😰 Khawatir">😰 Khawatir</option>
+                                    <option value="✨ Bersemangat">✨ Bersemangat</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Judul</label>
+                                <input type="text" id="entryTitle" class="form-control bg-transparent" placeholder="Ada apa di dalam pikiranmu hari ini?" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Isi / Cerita</label>
+                                <textarea id="entryContent" class="form-control bg-transparent" rows="5" placeholder="Apa yang kamu bawa di dalam pikiranmu seharian ini? Tulis sebebasnya..." required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Tag</label>
+                                <select id="entryTag" class="form-select bg-transparent">
+                                    <option value="#hariIni">#hariIni</option>
+                                    <option value="#pikiran">#pikiran</option>
+                                    <option value="#perasaan">#perasaan</option>
+                                    <option value="#hubungan">#hubungan</option>
+                                    <option value="#masaDepan">#masaDepan</option>
+                                    <option value="#senang">#senang</option>
+                                    <option value="#sedih">#sedih</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="form-check form-switch mt-4">
+                                    <input class="form-check-input" type="checkbox" id="entryIsShared">
+                                    <label class="form-check-label fw-bold small" for="entryIsShared">🤍 Bagikan satu sama lain</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-0 px-0 pt-4">
+                            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-warm-primary rounded-pill px-4">Simpan Entri 🔒</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TULIS SURAT (Letter Mode) -->
+    <div class="modal fade" id="writeLetterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content paper-texture border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-serif fw-bold text-warm-dark"><i class="bi bi-envelope-paper"></i> Tulis Surat Untukku</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="letterForm" onsubmit="saveUnsentLetter(event)">
+                        <div class="mb-3">
+                            <label class="form-label font-serif fw-bold" id="letterModalSalutation">Kepada Pasanganku,</label>
+                            <textarea id="letterContentInput" class="form-control bg-transparent" rows="6" placeholder="Ada hal-hal yang ingin kukatakan, tapi aku belum tahu cara mengungkapkannya..." required></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="font-handwriting fs-5 text-muted" id="letterSignoff">Dengan jujur, Aji</span>
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-outline-warm rounded-pill">Simpan Pribadi (Belum Dikirim)</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
